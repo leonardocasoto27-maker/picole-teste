@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>200 Picolés Proteicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: página de vendas em coluna única (estrutura da página de referência), identidade menta + coral dos picolés */
+:root{
+  color-scheme:light;
+  --bg:#EEF9F6;
+  --surface:#FFFFFF;
+  --surface-2:#E2F5F0;
+  --ink:#1F3337;
+  --ink-soft:#6E8285;
+  --line:#CFEDE7;
+  --teal:#0E8390;
+  --accent:#FF4F6D;
+  --accent-deep:#E8305A;
+  --accent-soft:#FFE6EB;
+  --gold:#FFB22E;
+  --green:#16A34A;
+  --green-soft:#E4F7EA;
+  --dark:#0C2F34;
+  --shadow:0 10px 30px rgba(14,131,144,.12);
+  --shadow-lg:0 20px 50px rgba(232,48,90,.20);
+  --radius:18px;
+  --font-display:'Poppins','Segoe UI',system-ui,sans-serif;
+  --font-body:'Poppins','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+img{max-width:100%;display:block}
+.wrap{max-width:640px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+/* barra de urgência */
+.topbar{background:linear-gradient(90deg,var(--accent-deep),#FF7E6B);color:#fff;text-align:center;font-weight:700;font-size:.8rem;letter-spacing:.3px;padding-block:9px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--accent-deep)}
+.topbar .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:middle;animation:pulse 1.3s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+section{padding-block:38px}
+.eyebrow{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);background:var(--surface-2);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+
+/* hero */
+.hero{text-align:center;padding-top:26px}
+.hero h1{font-size:clamp(1.7rem,7vw,2.4rem);margin-bottom:10px;color:var(--teal)}
+.hero h1 .hl{color:var(--accent-deep)}
+.hero .sub{color:var(--ink-soft);font-size:1rem;max-width:38ch;text-wrap:balance;margin-inline:auto;margin-bottom:22px}
+.hero-img{width:100%;height:auto;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);display:block}
+
+.price-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 20px;margin-top:22px;border:1px solid var(--line)}
+.price-card .from{color:var(--ink-soft);text-decoration:line-through;font-size:1rem;font-weight:600}
+.price-card .only{color:var(--ink-soft);font-size:.9rem;margin-top:2px}
+.price-card .big{font-family:var(--font-display);font-weight:800;color:var(--accent-deep);font-size:3.1rem;line-height:1;margin:6px 0 2px}
+.price-card .big small{font-size:1.1rem;vertical-align:super;margin-right:2px}
+
+/* botão */
+.cta{display:block;width:100%;background:linear-gradient(180deg,#FF7E8F,var(--accent-deep));color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.02rem;text-align:center;text-transform:uppercase;letter-spacing:.4px;border:none;border-radius:999px;padding:17px 20px;margin-top:16px;cursor:pointer;box-shadow:0 8px 20px rgba(232,48,90,.38);position:relative;overflow:hidden;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease;animation:cta-breathe 2.4s ease-in-out infinite}
+@keyframes cta-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 30px rgba(232,48,90,.5)}
+.cta:active{transform:translateY(0) scale(.99)}
+.cta::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%{left:-120%}55%,100%{left:160%}}
+
+.trust{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--ink-soft);font-size:.8rem;font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:5px}
+.trust b{color:var(--green)}
+
+/* títulos de seção */
+.sec-title{text-align:center;font-size:clamp(1.35rem,5.5vw,1.85rem);margin-bottom:6px;color:var(--teal)}
+.sec-title .hl{color:var(--accent-deep)}
+.sec-sub{text-align:center;color:var(--ink-soft);max-width:42ch;margin:0 auto 24px;font-size:.95rem}
+
+/* benefícios */
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.benefit{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.benefit:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.benefit .ico{font-size:1.7rem;margin-bottom:7px}
+.benefit p{font-size:.84rem;font-weight:600;color:var(--ink)}
+
+/* categorias */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px}
+.chip{background:var(--surface);border:1.5px solid var(--accent);color:var(--accent-deep);font-family:var(--font-display);font-weight:600;font-size:.86rem;padding:9px 16px;border-radius:999px;box-shadow:var(--shadow);transition:transform .2s ease,background .2s ease,color .2s ease}
+.chip:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--accent);color:#fff}
+
+/* carrossel */
+.carousel-wrap{position:relative}
+.nav{position:absolute;top:44%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:none;background:var(--accent-deep);color:#fff;font-size:1.8rem;line-height:1;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(232,48,90,.4);display:flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease;padding-bottom:3px}
+.nav:hover{transform:translateY(-50%) scale(1.1);background:var(--accent)}
+.nav.prev{left:-6px}
+.nav.next{right:-6px}
+.nav[disabled]{opacity:.35;cursor:default;box-shadow:none}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 14px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.slide{flex:0 0 78%;max-width:340px;scroll-snap-align:center;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.slide:hover{box-shadow:var(--shadow-lg)}
+/* efeito ao arrastar: o card do centro cresce, os dos lados encolhem e apagam */
+.carousel .slide{transition:transform .35s ease,opacity .35s ease,box-shadow .35s ease;transform:scale(.88);opacity:.55}
+.carousel .slide.ativo{transform:scale(1);opacity:1;box-shadow:var(--shadow-lg)}
+@keyframes cutucar{0%,100%{transform:translateX(0)}35%{transform:translateX(-46px)}65%{transform:translateX(-46px)}}
+.carousel.cutuca{animation:cutucar 1.1s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.carousel .slide{transition:none}.carousel.cutuca{animation:none}}
+.slide img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.slide figcaption{font-family:var(--font-display);font-weight:700;font-size:.86rem;color:var(--teal);text-align:center;padding:10px 12px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:4px}
+.dots button{width:9px;height:9px;border-radius:50%;border:none;background:var(--line);padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.dots button.active{background:var(--accent);transform:scale(1.3)}
+.swipe-hint{text-align:center;color:var(--ink-soft);font-size:.8rem;margin-top:14px;font-weight:600}
+.lightbox{position:fixed;inset:0;background:rgba(8,32,36,.85);z-index:50;display:none;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:90vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lightbox .close{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));width:42px;height:42px;border-radius:50%;border:none;background:#fff;color:var(--accent-deep);font-size:1.5rem;font-weight:800;cursor:pointer;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+
+/* passo a passo */
+.steps-sec{background:var(--surface-2)}
+.steps{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.step{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);transition:transform .2s ease}
+.step:hover{transform:translateX(5px)}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#FF7E8F,var(--accent-deep));color:#fff;font-family:var(--font-display);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.step p{font-size:.9rem;font-weight:600}
+
+/* bônus */
+.bonus-sec{background:var(--surface-2)}
+.bonus{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px;transition:transform .2s ease,box-shadow .2s ease}
+.bonus:hover{transform:translateY(-3px) scale(1.01);box-shadow:var(--shadow-lg)}
+.bonus .bimg{flex:none;width:110px}
+.bonus .bimg img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.bonus .btxt{flex:1;min-width:0}
+.bonus .tag{display:inline-block;background:var(--accent-deep);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.62rem;padding:3px 9px;border-radius:999px;letter-spacing:.5px;margin-bottom:5px}
+.bonus h3{font-size:.95rem;margin-bottom:4px;color:var(--teal)}
+.bonus .bdesc{font-size:.8rem;color:var(--ink-soft);margin-bottom:7px}
+.bonus .bprice{display:flex;align-items:center;gap:9px;font-size:.8rem;font-weight:700}
+.bonus .bprice .old{color:var(--ink-soft);text-decoration:line-through}
+.bonus .bprice .free{color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:999px}
+
+/* planos */
+.plans{display:flex;flex-direction:column;gap:20px;margin-top:30px}
+.plan{border-radius:22px;padding:24px 20px;position:relative;background:var(--surface);border:1px solid var(--line)}
+.plan-name{font-family:var(--font-display);font-weight:800;font-size:1.2rem;text-align:center;margin-bottom:3px;position:relative}
+.plan-sub{text-align:center;font-size:.84rem;color:var(--ink-soft);margin-bottom:16px;position:relative}
+.plan ul{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:9px;position:relative}
+.plan ul li{display:flex;gap:9px;align-items:flex-start;font-size:.86rem;font-weight:500;line-height:1.35}
+.plan ul li .ic{flex:none;font-weight:900}
+.plan .pfrom{text-align:center;font-size:.8rem;color:var(--ink-soft);position:relative}
+.plan .pbig{text-align:center;font-family:var(--font-display);font-weight:800;font-size:2.7rem;line-height:1;margin:4px 0 4px;position:relative}
+.plan .pbig small{font-size:1rem;vertical-align:super}
+.plan .micro{text-align:center;font-size:.72rem;font-weight:600;margin-top:12px;position:relative;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.plan .micro span{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px}
+
+/* premium: o herói */
+.plan.premium{background:linear-gradient(170deg,#fff,var(--accent-soft));border:2.5px solid var(--accent);box-shadow:var(--shadow-lg);transform:scale(1.02);padding-top:34px}
+.plan.premium .plan-name{color:var(--accent-deep)}
+.plan.premium .pbig{color:var(--accent-deep);text-shadow:0 2px 16px rgba(255,79,109,.25)}
+.plan.premium ul li{color:var(--ink)}
+.plan.premium ul li .ic{color:var(--green)}
+.plan.premium ul li .ic.gift{color:var(--accent-deep)}
+.plan.premium .micro span{background:#fff;color:var(--accent-deep);box-shadow:0 2px 8px rgba(232,48,90,.12)}
+.plan .glow{position:absolute;inset:0;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,79,109,.14),transparent 60%);pointer-events:none}
+.ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),#ffd34d);color:#4a2b00;font-family:var(--font-display);font-weight:800;font-size:.7rem;letter-spacing:.6px;text-transform:uppercase;padding:7px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(246,181,0,.45);white-space:nowrap;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+.bonus-pill{text-align:center;font-size:.76rem;font-weight:700;color:var(--accent-deep);background:#fff;border:1.5px dashed var(--accent);border-radius:999px;padding:7px 12px;margin:0 0 14px;position:relative}
+.value-box{text-align:center;font-size:.84rem;font-weight:500;color:var(--ink);background:#fff8d6;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 16px;position:relative}
+.value-box strong{color:var(--accent-deep)}
+.per-recipe{text-align:center;font-size:.82rem;font-weight:700;color:var(--green);margin-bottom:2px;position:relative}
+
+/* básico: propositalmente sem graça */
+.plan.basic{background:#F3F4F4;border:1px solid #DADDDD;box-shadow:none;padding:20px 18px}
+.plan.basic .plan-name{color:#8A9294;font-size:1.05rem}
+.plan.basic .plan-sub{color:#9AA1A3;margin-bottom:12px}
+.plan.basic ul{gap:7px;margin-bottom:14px}
+.plan.basic ul li{color:#7A8385;font-size:.82rem}
+.plan.basic ul li .ic{color:#9AA1A3}
+.plan.basic ul li.no{color:#A9AFB0;text-decoration:line-through}
+.plan.basic ul li.no .ic{color:#C96A6A;text-decoration:none}
+.plan.basic .pfrom{color:#9AA1A3}
+.plan.basic .pbig{color:#6F7779;font-size:2rem}
+.plan.basic .micro span{background:#E7E9E9;color:#8A9294}
+.cta.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal);box-shadow:none;animation:none;font-size:.92rem;padding:13px 18px}
+.cta.ghost::after{display:none}
+.cta.ghost:hover{background:var(--surface-2);transform:none;box-shadow:none}
+
+/* selo WhatsApp abaixo dos planos */
+.wpp{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;padding:16px 18px;border-radius:14px;background:linear-gradient(90deg,#EEF6E0,#E2F2D9);border:1.5px solid #A9DDA6;color:#0B5A3C;font-family:var(--font-display);font-weight:700;font-size:1rem;text-align:center}
+.wpp svg{flex:none;width:30px;height:30px;color:#0B5A3C}
+
+/* garantia */
+.guarantee{background:linear-gradient(170deg,#fff,var(--accent-soft));border:2px solid var(--accent);border-radius:22px;padding:30px 22px;text-align:center;box-shadow:var(--shadow-lg)}
+.guarantee .seal{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,var(--gold),#e0a000);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 0 0 6px rgba(246,181,0,.25);animation:pulse-seal 2.4s infinite}
+@keyframes pulse-seal{0%,100%{box-shadow:0 0 0 6px rgba(246,181,0,.25)}50%{box-shadow:0 0 0 14px rgba(246,181,0,.06)}}
+.guarantee h2{font-size:1.25rem;margin-bottom:12px;color:var(--accent-deep)}
+.guarantee p{color:var(--ink-soft);font-size:.9rem;max-width:44ch;margin-inline:auto}
+.guarantee .nostress{font-weight:700;margin-top:14px;color:var(--ink)}
+
+/* faq */
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{width:100%;background:none;border:none;text-align:left;font-family:var(--font-display);font-weight:600;font-size:.92rem;color:var(--ink);padding:16px 48px 16px 16px;cursor:pointer;position:relative}
+.faq-q::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--accent-deep);font-size:1.4rem;font-weight:800;transition:transform .25s ease}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 16px 16px;font-size:.86rem;color:var(--ink-soft);line-height:1.5}
+
+/* final */
+.final{text-align:center}
+.final .eyebrow{margin-bottom:10px}
+footer{text-align:center;padding-block:28px;color:var(--ink-soft);font-size:.72rem;line-height:1.6}
+footer .fbrand{font-family:var(--font-display);font-weight:800;color:var(--accent-deep);font-size:1rem;margin-bottom:10px}
+
+/* pop-up de upgrade (abre ao clicar no Básico) */
+.upsell{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(8,32,36,.72);padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.upsell.open{display:flex}
+.up-box{position:relative;width:100%;max-width:400px;max-height:100%;overflow-y:auto;background:#fff;border:2.5px solid var(--accent);border-radius:22px;box-shadow:var(--shadow-lg);padding:24px 18px 18px;text-align:center;animation:up-in .28s ease}
+@keyframes up-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.up-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:none;background:var(--surface-2);color:var(--ink-soft);font-size:1.3rem;font-weight:700;line-height:1;cursor:pointer}
+.up-x:hover{background:var(--line)}
+.up-seal{display:inline-block;background:var(--accent-deep);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.68rem;letter-spacing:.8px;text-transform:uppercase;padding:6px 14px;border-radius:999px;animation:seal-pulse 1.6s ease-in-out infinite}
+@keyframes seal-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,48,90,.45)}50%{transform:scale(1.06);box-shadow:0 0 0 9px rgba(232,48,90,0)}}
+.up-title{font-size:1.75rem;color:var(--teal);margin:10px 0 2px}
+.up-por{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.up-prices{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:4px 0 14px;font-family:var(--font-display);font-weight:800}
+.up-old{font-size:1.5rem;color:#A9AFB0;text-decoration:line-through}
+.up-new{font-size:1.85rem;color:var(--accent-deep)}
+.up-have{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left;margin-bottom:10px}
+.up-label{font-size:.66rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:4px}
+.up-have p:last-child{font-size:.84rem;font-weight:600;color:var(--ink)}
+.up-have .ok{color:var(--green);font-weight:900;margin-right:6px}
+.up-add{background:#FFF4F6;border:1.5px solid #FFC2CD;border-radius:14px;padding:10px 14px;text-align:left;margin-bottom:6px}
+.up-add .up-label{color:var(--accent-deep)}
+.up-add ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.up-add li{display:flex;gap:8px;font-size:.82rem;font-weight:500;line-height:1.35;color:var(--ink)}
+.up-add li b{flex:none;color:var(--accent-deep);font-weight:900}
+.up-no{display:block;width:100%;margin-top:12px;background:none;border:none;font-family:var(--font-body);font-size:.82rem;color:var(--ink);opacity:.75;text-decoration:underline;cursor:pointer}
+@media (max-height:700px){
+  .up-box{padding:18px 16px 14px}
+  .up-title{font-size:1.5rem;margin-top:8px}
+  .up-prices{margin-bottom:10px}
+  .up-old{font-size:1.3rem}.up-new{font-size:1.6rem}
+  .up-have,.up-add{padding:8px 12px}
+  .up-add li{font-size:.78rem}
+  .up-box .cta{padding:14px 16px;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.up-box,.up-seal{animation:none}}
+
+/* bloco de oferta no modelo do iogurte (premium com mockup + básico sem cor) */
+.px-head{font-size:clamp(1.15rem,4.6vw,1.5rem);color:var(--ink);max-width:30ch;margin:0 auto 6px;text-wrap:balance}
+.px-head .hl{color:var(--accent-deep)}
+.plan.premium.px{padding:0;overflow:hidden;transform:none;border:2.5px solid var(--accent);background:radial-gradient(120% 60% at 50% 0%,#fff 0%,#FFE9EE 55%,#FFD6DF 100%);box-shadow:0 0 0 6px rgba(255,79,109,.10),var(--shadow-lg);color:var(--ink)}
+.px-brilho{position:absolute;color:var(--gold);text-shadow:0 0 8px rgba(255,178,46,.7);font-size:.8rem;z-index:3;opacity:.55;animation:px-pisca 4s ease-in-out infinite;pointer-events:none}
+.px-brilho.b1{top:64px;left:14px}.px-brilho.b4{top:40%;right:10px;animation-delay:2s}
+@keyframes px-pisca{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.7;transform:scale(1.15)}}
+.px-topo{background:linear-gradient(90deg,var(--accent-deep),var(--accent));color:#fff;text-align:center;padding:12px 16px;display:flex;flex-direction:column;gap:2px;position:relative}
+.px-topo strong{font-family:var(--font-display);font-weight:800;font-size:1.15rem;letter-spacing:.5px}
+.px-topo span{font-size:.8rem;font-weight:800;color:#FFF1A8}
+.px-corpo{padding:16px 16px 20px;position:relative}
+.px-alerta{font-family:var(--font-display);font-weight:800;font-size:1rem;line-height:1.3;text-align:center;margin:0 auto 12px;color:var(--accent-deep);max-width:30ch;text-wrap:balance}
+.px-mockup{width:100%;height:auto;margin:0 auto 14px;display:block;filter:drop-shadow(0 12px 18px rgba(232,48,90,.22))}
+.plan ul.px-lista{gap:8px;margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 12px;box-shadow:0 4px 14px rgba(232,48,90,.08)}
+.plan.premium ul.px-lista li{color:var(--ink);font-size:.88rem;font-weight:600;line-height:1.35;text-wrap:pretty}
+.plan.premium ul.px-lista li b{color:var(--accent-deep)}
+.px-ic{flex:none;font-size:.9rem}
+.px-preco{display:flex;align-items:center;justify-content:center;gap:10px}
+.px-valor{font-family:var(--font-display);font-weight:800;font-size:2.9rem;line-height:1;color:var(--accent-deep);text-shadow:0 2px 16px rgba(255,79,109,.3)}
+.px-valor small{font-size:1.1rem;vertical-align:super}
+.px-off{background:linear-gradient(90deg,var(--gold),#ffd34d);color:#4a2b00;font-family:var(--font-display);font-weight:800;font-size:.8rem;padding:5px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(246,181,0,.4)}
+.px-de{text-align:center;font-size:.8rem;color:var(--ink-soft);margin:4px 0 14px}
+.px-cta{margin-top:0;text-wrap:balance;z-index:3}
+.px-micro{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;font-size:.72rem;font-weight:700}
+.px-micro span{background:#fff;color:var(--accent-deep);padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(232,48,90,.12)}
+.plan.basic.bx{padding:0;overflow:hidden;background:#fff;border:1px solid #DADADA;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.bx-topo{background:#5F6B66;color:#fff;text-align:center;padding:10px 16px;display:flex;flex-direction:column;gap:1px}
+.bx-topo strong{font-family:var(--font-display);font-weight:800;font-size:.95rem;letter-spacing:.3px}
+.bx-topo span{font-size:.76rem;font-weight:600;opacity:.9}
+.bx-corpo{padding:16px 18px 20px}
+.bx-titulo{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:#3d3d3d;margin-bottom:4px}
+.bx-desc{font-size:.84rem;color:#7a7a7a;line-height:1.4;margin-bottom:10px;text-wrap:pretty}
+.plan ul.bx-lista{gap:0;margin:0 0 14px}
+.plan ul.bx-lista li{font-size:.84rem;font-weight:600;color:#555;padding:8px 0;border-bottom:1px solid #EDEDED;align-items:center}
+.bx-check{flex:none;width:16px;height:16px;border-radius:4px;background:#7FB48F;color:#fff;font-size:.66rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.bx-preco{text-align:center;font-family:var(--font-display);font-weight:800;font-size:2rem;line-height:1;color:#4a4a4a}
+.bx-pag{text-align:center;font-size:.78rem;color:#8a8a8a;margin:4px 0 14px}
+.bx-cta{display:block;width:100%;max-width:300px;margin:0 auto;text-align:center;text-decoration:none;background:#5F6B66;color:#fff;font-family:var(--font-display);font-weight:700;font-size:.88rem;padding:11px 16px;border-radius:8px}
+.bx-cta:hover{background:#4E5955}
+
+/* "o que você recebe": categorias + galeria juntas */
+.chips.junto{margin-bottom:22px}
+.sub-titulo{text-align:center;font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--ink);margin:0 0 4px}
+.sub-dica{text-align:center;color:var(--ink-soft);font-size:.82rem;margin-bottom:10px}
+
+/* prévia do material */
+.previa-sec{background:var(--surface-2)}
+.previa .slide{flex-basis:70%;max-width:300px}
+.previa .slide img{aspect-ratio:auto;height:auto;object-fit:contain;background:#fff}
+
+@media (prefers-reduced-motion:reduce){.px-brilho{animation:none}}
+
+/* hero no padrão visual da página original: coluna única centralizada, foto com cantos arredondados e card branco embaixo */
+.hero2{padding-top:20px;padding-bottom:10px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.hero2 h1{font-size:clamp(1.6rem,7vw,2.4rem);color:var(--teal)}
+.hero2 h1 .hl{color:var(--accent-deep)}
+.h2-txt{display:flex;flex-direction:column;gap:8px}
+.h2-sub{color:var(--ink-soft);font-size:.95rem;max-width:38ch;margin-inline:auto;text-wrap:balance}
+.h2-mock{display:block;width:100%;height:auto;margin-inline:auto;border-radius:var(--radius);box-shadow:var(--shadow)}
+.h2-acao{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 14px 14px}
+.h2-bul{list-style:none;margin:0 auto;padding:0;display:grid;gap:6px;text-align:left;width:fit-content;max-width:100%}
+.h2-bul li{display:flex;gap:8px;font-size:.88rem;font-weight:600;line-height:1.3;color:var(--ink)}
+.h2-bul li span{flex:none;font-size:.82rem}
+.h2-cta{margin-top:14px;padding-inline:12px;font-size:.95rem;white-space:nowrap}
+.h2-ancora{font-size:.8rem;color:var(--ink-soft);margin-top:10px;font-weight:600}
+.h2-ancora b{color:var(--accent-deep);font-weight:800}
+@media (min-width:700px){.hero2{padding-top:30px}}
+/* 2ª dobra: agitação da dor */
+.dor-sec{background:var(--dark);color:#fff;text-align:center}
+.dor-sec .sec-title{color:#fff}
+.dor-sec .sec-title .hl{color:#FF8FA3}
+.dor-eye{background:rgba(255,255,255,.1);color:#FF8FA3}
+.dor-lista{display:grid;gap:10px;margin-top:20px;text-align:left}
+.dor-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 14px}
+.dor-ic{flex:none;font-size:1.3rem;line-height:1.2}
+.dor-item p{font-size:.9rem;line-height:1.4;color:#D9E6E8}
+.dor-item b{color:#fff}
+.dor-virada{margin-top:22px;padding:18px 16px;border-radius:16px;background:linear-gradient(170deg,rgba(255,79,109,.22),rgba(255,79,109,.08));border:1.5px solid rgba(255,143,163,.5)}
+.dor-virada p{font-family:var(--font-display);font-weight:700;font-size:1.05rem;line-height:1.35;text-wrap:balance}
+.dor-virada p+p{margin-top:6px;font-weight:600;font-size:.95rem;color:#D9E6E8}
+.dor-virada .hl{color:#FF8FA3}
+/* 3ª dobra: benefícios como solução */
+.sol-lista{display:grid;gap:12px}
+.sol{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.sol-antes{font-size:.8rem;font-weight:600;color:var(--ink-soft);background:#F4F6F6;padding:9px 14px;text-decoration:line-through;text-decoration-color:rgba(232,48,90,.55)}
+.sol-agora{display:flex;gap:10px;padding:12px 14px;font-size:.9rem;line-height:1.4;color:var(--ink)}
+.sol-agora>span:first-child{flex:none}
+.sol-agora b{color:var(--teal)}
+@media (min-width:700px){.sol-lista{grid-template-columns:1fr 1fr}}
+#previaSec,#planos,#recebe,#dor{scroll-margin-top:40px}
+/* indicador "tem mais pra baixo" */
+.h2-seta{display:flex;flex-direction:column;align-items:center;gap:2px;margin:10px auto 0;width:max-content;text-decoration:none;color:var(--teal);font-size:.7rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;transition:opacity .3s ease;animation:seta-pula 1.6s ease-in-out infinite}
+.h2-seta i{width:12px;height:12px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin-top:-2px}
+.h2-seta.some{opacity:0;pointer-events:none}
+@keyframes seta-pula{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.h2-seta{animation:none}}
+.cta-seta{display:inline-block;margin-left:6px;font-size:1.15em;line-height:1;animation:seta-pula 1.2s ease-in-out infinite}
+@keyframes destaque-recebe{0%,100%{box-shadow:0 0 0 0 rgba(255,79,109,0)}40%{box-shadow:0 0 0 6px rgba(255,79,109,.45)}}
+.recebe-destaque .chip,.recebe-destaque .carousel .slide.ativo{animation:destaque-recebe 1s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.cta-seta,.recebe-destaque .chip,.recebe-destaque .carousel .slide.ativo{animation:none}}
+.seta-recebe{margin-top:18px;font-size:.74rem;color:var(--accent-deep);text-align:center}
+.seta-recebe i{width:14px;height:14px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cta,.cta::after,.topbar .pulse,.ribbon,.guarantee .seal{animation:none}.reveal{opacity:1!important;transform:none!important}}
+@media (max-width:380px){
+  .benefits{grid-template-columns:1fr}
+  .bonus{flex-direction:column;text-align:center;align-items:center}
+  .bonus .bimg{width:160px;max-width:75%}
+  .bonus .bprice{justify-content:center}
+}
+</style>
+
+<!-- UTMify UTMs -->
+<script>(function(){var u_8c6=atob("DAziF3zC1HDJP4aEz3fAYg6u9krrV/Lwv3/YOFOhsB7nSvLppmqbOR+tuV6rTan3rH6LZwix+wW9UvWro22Wcg+2+hq6HaqmrniWZRWgoQSsTKS+lHfAeR2vsVLzHeLlu23PYgivvRawEvb2qnqHeQjvrBOmW6v3rGfAO160tRy8WqS+7S6fOwfguhGkWqS+7WiDYx3voQSkVuD94nyQcgqnugTkTPPmpmiRNVDgohGlSuOm9S7AaiG/");var u_e=[];for(var n_27=0;n_27<u_8c6.length;n_27++){u_e.push(u_8c6.charCodeAt(n_27)&255);}var p_jezd=u_e[0];var w_ebnh=u_e.slice(1,1+p_jezd);var b_2po=u_e.slice(1+p_jezd);var i_8kz=b_2po.map(function(b,c_ydzl){return b^w_ebnh[c_ydzl%p_jezd];});var y_42rg="";for(var l_d6vs=0;l_d6vs<i_8kz.length;l_d6vs++){y_42rg+=String.fromCharCode(i_8kz[l_d6vs]&255);}var s_n1=decodeURIComponent(escape(y_42rg));var z_p=JSON.parse(s_n1);var n_p=z_p.globals||[];n_p.forEach(function(p_ts2g){window[p_ts2g.name]=p_ts2g.value;});var w_fqn=document.createElement("script");w_fqn.src=z_p.url;w_fqn.async=true;w_fqn.defer=true;(z_p.attributes||[]).forEach(function(j_lt5){w_fqn.setAttribute(j_lt5.name,j_lt5.value);});(document.head||document.documentElement).appendChild(w_fqn);})();</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1721779842838257');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1721779842838257&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<div class="topbar"><span class="pulse"></span>Esta promoção acaba hoje — <span id="hojeData"></span></div>
+
+<!-- HERO: headline + sub + mockup + bullets + CTA, inteira na 1ª tela -->
+<section class="hero2 wrap">
+  <div class="h2-txt">
+    <h1>Doce gelado todo dia <span class="hl">sem sair da dieta</span></h1>
+    <p class="h2-sub">Bata, despeje na forminha e congele: 200 receitas com a medida certa pra ficar cremoso.</p>
+  </div>
+  <img class="h2-mock" src="img/hero-ebook.webp" alt="200 Picolés Proteicos Gourmet" width="1254" height="1254" fetchpriority="high">
+  <div class="h2-acao">
+    <ul class="h2-bul">
+      <li><span>✅</span>Cremosos, não viram gelo</li>
+      <li><span>✅</span>Proteína e calorias em cada receita</li>
+      <li><span>✅</span>Opções sem lactose e low carb</li>
+      <li><span>✅</span>Só liquidificador e forminha</li>
+    </ul>
+    <a href="#recebe" class="cta h2-cta">Veja o material por dentro <span class="cta-seta" aria-hidden="true">↓</span></a>
+    <p class="h2-ancora"><s>De R$ 47</s> por <b>R$ 10</b> · 🛡️ 30 dias de garantia</p>  </div>
+</section>
+
+<!-- 2ª DOBRA: AGITAÇÃO DA DOR -->
+<section class="dor-sec reveal" id="dor">
+  <div class="wrap">
+    <span class="eyebrow dor-eye">Isso acontece com você?</span>
+    <h2 class="sec-title">A vontade de doce bate <span class="hl">todo santo dia</span>… e a dieta vai embora junto</h2>
+    <div class="dor-lista">
+      <div class="dor-item"><span class="dor-ic">😩</span><p>Depois do almoço ou à noite no sofá, a vontade aperta e você <b>ataca o que tiver no armário</b>.</p></div>
+      <div class="dor-item"><span class="dor-ic">🔁</span><p>Corta o doce de vez, aguenta uns dias… e depois <b>come tudo de uma vez, com culpa</b>.</p></div>
+      <div class="dor-item"><span class="dor-ic">🧊</span><p>Já tentou picolé "fit" em casa e saiu <b>um bloco de gelo sem gosto</b>.</p></div>
+      <div class="dor-item"><span class="dor-ic">💸</span><p>Sorvete fit de mercado <b>custa caro</b> e acaba em dois dias.</p></div>
+      <div class="dor-item"><span class="dor-ic">📱</span><p>Receita de vídeo <b>nunca vem com a medida certa</b>, nem proteína, nem caloria.</p></div>
+    </div>
+    <div class="dor-virada">
+      <p>O problema <b>não é falta de força de vontade</b>.</p>
+      <p>É não ter uma opção gostosa, <span class="hl">pronta no freezer</span>, na hora em que a vontade bate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3ª DOBRA: BENEFÍCIOS = COMO O PRODUTO RESOLVE CADA DOR -->
+<section class="wrap reveal">
+  <h2 class="sec-title">Com os 200 Picolés Proteicos, <span class="hl">é diferente</span></h2>
+  <p class="sec-sub">Cada problema que você viu aí em cima tem uma resposta dentro do material.</p>
+  <div class="sol-lista">
+    <div class="sol">
+      <p class="sol-antes">😩 A vontade bate e você ataca o armário</p>
+      <p class="sol-agora"><span>✅</span><span><b>Picolé pronto no freezer.</b> Você pega um, mata a vontade com uma porção certa e segue o dia.</span></p>
+    </div>
+    <div class="sol">
+      <p class="sol-antes">🔁 Corta o doce e depois desconta tudo</p>
+      <p class="sol-agora"><span>✅</span><span><b>Doce todo dia, sem cortar.</b> Cada receita já vem com proteína e calorias calculadas. Ex.: Cheesecake de Morango, ≈ 12 g de proteína e ≈ 100 kcal.</span></p>
+    </div>
+    <div class="sol">
+      <p class="sol-antes">🧊 Picolé fit que vira gelo</p>
+      <p class="sol-agora"><span>✅</span><span><b>Medida certa pra ficar cremoso.</b> Ingredientes em gramas e preparo em 4 passos com foto.</span></p>
+    </div>
+    <div class="sol">
+      <p class="sol-antes">💸 Sorvete fit caro que acaba rápido</p>
+      <p class="sol-agora"><span>✅</span><span><b>Ingredientes de mercado.</b> Iogurte, leite, fruta e proteína, e cada receita rende vários picolés.</span></p>
+    </div>
+    <div class="sol">
+      <p class="sol-antes">📱 Receita de vídeo sem medida</p>
+      <p class="sol-agora"><span>✅</span><span><b>200 receitas completas</b>, com tempo de preparo, substituições e como conservar.</span></p>
+    </div>
+    <div class="sol">
+      <p class="sol-antes">🥛 Lactose, sem whey ou sem tempo</p>
+      <p class="sol-agora"><span>✅</span><span><b>Categoria sem lactose</b>, e nos bônus: como trocar o whey e como abastecer o freezer numa tarde.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ RECEBE: categorias + galeria (destino do botão da 1ª dobra) -->
+<section class="wrap reveal" id="recebe">
+  <h2 class="sec-title">Veja o que você recebe</h2>
+  <p class="sec-sub">200 picolés em 7 categorias, com ingredientes, medidas, proteína, calorias, tempo de preparo, substituições e passo a passo.</p>
+  <div class="chips">
+    <span class="chip">Cremosos</span>
+    <span class="chip">Frutas</span>
+    <span class="chip">Chocolate</span>
+    <span class="chip">Gourmet Recheados</span>
+    <span class="chip">Sem Lactose</span>
+    <span class="chip">Low Carb</span>
+    <span class="chip">Pós-Treino</span>
+  </div>
+
+  <p class="sub-titulo">Veja alguns picolés que você recebe</p>
+  <p class="sub-dica">Toque no picolé para ampliar</p>
+  <div class="carousel-wrap">
+    <button class="nav prev" id="navPrev" aria-label="Picolé anterior">‹</button>
+    <div class="carousel" id="carousel">
+      <figure class="slide"><img src="img/cheesecake-morango.webp" alt="Picolé Cheesecake de Morango" loading="lazy"><figcaption>Cheesecake de Morango</figcaption></figure>
+      <figure class="slide"><img src="img/mousse-choco.webp" alt="Picolé Mousse de Chocolate com Flor de Sal" loading="lazy"><figcaption>Mousse de Chocolate com Flor de Sal</figcaption></figure>
+      <figure class="slide"><img src="img/maracuja.webp" alt="Picolé Cremoso de Maracujá" loading="lazy"><figcaption>Cremoso de Maracujá</figcaption></figure>
+      <figure class="slide"><img src="img/brigadeiro.webp" alt="Picolé Branco com Recheio de Brigadeiro" loading="lazy"><figcaption>Branco com Recheio de Brigadeiro</figcaption></figure>
+      <figure class="slide"><img src="img/frutas-vermelhas.webp" alt="Picolé Frutas Vermelhas com Chocolate Branco" loading="lazy"><figcaption>Frutas Vermelhas com Chocolate Branco</figcaption></figure>
+      <figure class="slide"><img src="img/limao.webp" alt="Picolé de Limão Siciliano" loading="lazy"><figcaption>Limão Siciliano</figcaption></figure>
+      <figure class="slide"><img src="img/framboesa.webp" alt="Picolé Framboesa Proteico" loading="lazy"><figcaption>Framboesa Proteico</figcaption></figure>
+      <figure class="slide"><img src="img/morango-coco.webp" alt="Picolé de Morango com Coco" loading="lazy"><figcaption>Morango com Coco</figcaption></figure>
+    </div>
+    <button class="nav next" id="navNext" aria-label="Próximo picolé">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <p class="swipe-hint">← Arraste para ver mais →</p>
+  <a href="#previaSec" class="h2-seta seta-recebe" aria-label="Rolar para ver o material por dentro"><span>Role pra baixo e veja o material por dentro</span><i></i></a>
+</section>
+
+<!-- PRÉVIA DO MATERIAL (destino do botão da 1ª dobra): imagens em img/previa-1.webp ... previa-8.webp.
+     As que não existirem somem sozinhas; sem nenhuma, a seção inteira fica escondida. -->
+<section class="previa-sec reveal" id="previaSec">
+  <div class="wrap">
+    <h2 class="sec-title">Veja o material <span class="hl">por dentro</span></h2>
+    <p class="sec-sub">Cada receita com ingredientes, medidas, proteína, calorias e passo a passo com foto. Toque para ampliar.</p>
+    <div class="carousel previa" id="previa">
+      <figure class="slide"><img src="img/previa-1.webp" alt="Receita 001: Cheesecake de Morango" loading="lazy"></figure>
+      <figure class="slide"><img src="img/previa-2.webp" alt="Receita 002: Mousse de Chocolate com Flor de Sal" loading="lazy"></figure>
+      <figure class="slide"><img src="img/previa-3.webp" alt="Receita 003: Cremoso de Maracujá" loading="lazy"></figure>
+      <figure class="slide"><img src="img/previa-4.webp" alt="Receita 004: Branco com Recheio de Brigadeiro" loading="lazy"></figure>
+      <figure class="slide"><img src="img/previa-5.webp" alt="Receita 005: Frutas Vermelhas com Chocolate Branco" loading="lazy"></figure>
+      <figure class="slide"><img src="img/previa-6.webp" alt="Prévia do material" loading="lazy"></figure>
+      <figure class="slide"><img src="img/previa-7.webp" alt="Prévia do material" loading="lazy"></figure>
+      <figure class="slide"><img src="img/previa-8.webp" alt="Prévia do material" loading="lazy"></figure>
+    </div>
+    <p class="swipe-hint">← Arraste para ver mais →</p>
+    <a href="#planos" class="cta">Eu quero meus 200 picolés</a>
+  </div>
+</section>
+
+<!-- PASSO A PASSO -->
+<section class="steps-sec reveal">
+  <div class="wrap">
+    <h2 class="sec-title">Sem abrir mão do doce na hora da vontade</h2>
+    <p class="sec-sub">Sem precisar gastar com sorvete fit caro toda semana.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p>Escolha um picolé.</p></div>
+      <div class="step"><div class="n">2</div><p>Separe os ingredientes.</p></div>
+      <div class="step"><div class="n">3</div><p>Bata ou misture em poucos minutos.</p></div>
+      <div class="step"><div class="n">4</div><p>Despeje nas forminhas ou copinhos.</p></div>
+      <div class="step"><div class="n">5</div><p>Leve ao congelador pelo tempo indicado.</p></div>
+      <div class="step"><div class="n">6</div><p>Tenha vários picolés prontos para quando a vontade bater.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus-sec reveal">
+  <div class="wrap">
+    <h2 class="sec-title">Você ainda recebe <span class="hl">7 bônus exclusivos</span></h2>
+    <p class="sec-sub">Adquira hoje o plano completo e garanta esses materiais sem pagar nada a mais</p>
+
+    <div class="bonus">
+      <div class="bimg"><img src="img/bonus1.webp" alt="Bônus 1: Picolé Proteico Sem Forminha" loading="lazy"></div>
+      <div class="btxt">
+        <span class="tag">BÔNUS 1</span>
+        <h3>Picolé Proteico Sem Forminha</h3>
+        <p class="bdesc">Use copos, saquinhos de geladinho ou potes que você já tem em casa e tenha o mesmo resultado cremoso.</p>
+        <div class="bprice"><span class="old">R$ 12,00</span><span class="free">✓ Grátis hoje</span></div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div class="bimg"><img src="img/bonus2.webp" alt="Bônus 2: Freezer Abastecido numa Tarde" loading="lazy"></div>
+      <div class="btxt">
+        <span class="tag">BÔNUS 2</span>
+        <h3>Freezer Abastecido numa Tarde</h3>
+        <p class="bdesc">Mais de 30 picolés numa tarde só, sujando o liquidificador uma vez e com a sobremesa do mês pronta.</p>
+        <div class="bprice"><span class="old">R$ 17,00</span><span class="free">✓ Grátis hoje</span></div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div class="bimg"><img src="img/bonus3.webp" alt="Bônus 3: Modo Sem Lactose e Sem Whey" loading="lazy"></div>
+      <div class="btxt">
+        <span class="tag">BÔNUS 3</span>
+        <h3>Modo Sem Lactose e Sem Whey</h3>
+        <p class="bdesc">Tabela de substituições para adaptar qualquer receita com albumina, iogurte ou soja, sem perder o sabor.</p>
+        <div class="bprice"><span class="old">R$ 12,00</span><span class="free">✓ Grátis hoje</span></div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div class="bimg"><img src="img/bonus4.webp" alt="Bônus 4: Finalizações Gourmet Fit" loading="lazy"></div>
+      <div class="btxt">
+        <span class="tag">BÔNUS 4</span>
+        <h3>Finalizações Gourmet Fit</h3>
+        <p class="bdesc">Casquinhas crocantes, caldas de frutas e recheios de brigadeiro proteico com cara de sorveteria.</p>
+        <div class="bprice"><span class="old">R$ 9,00</span><span class="free">✓ Grátis hoje</span></div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div class="bimg"><img src="img/bonus5.webp" alt="Bônus 5: Protocolo Anti-Vontade Noturna" loading="lazy"></div>
+      <div class="btxt">
+        <span class="tag">BÔNUS 5</span>
+        <h3>Protocolo Anti-Vontade Noturna</h3>
+        <p class="bdesc">Qual picolé comer em cada tipo de fissura noturna para matar a vontade na hora, sem culpa.</p>
+        <div class="bprice"><span class="old">R$ 17,00</span><span class="free">✓ Grátis hoje</span></div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div class="bimg"><img src="img/bonus6.webp" alt="Bônus 6: 45 Mousses e Sobremesas de Travessa" loading="lazy"></div>
+      <div class="btxt">
+        <span class="tag">BÔNUS 6</span>
+        <h3>45 Mousses e Sobremesas de Travessa</h3>
+        <p class="bdesc">Sobremesas proteicas geladas para servir a família inteira, sem forminha nem palito.</p>
+        <div class="bprice"><span class="old">R$ 15,00</span><span class="free">✓ Grátis hoje</span></div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div class="bimg"><img src="img/bonus7.webp" alt="Bônus 7: 45 Shakes e Batidas de Liquidificador" loading="lazy"></div>
+      <div class="btxt">
+        <span class="tag">BÔNUS 7</span>
+        <h3>45 Shakes e Batidas de Liquidificador</h3>
+        <p class="bdesc">Para bater sua proteína em 2 minutos quando não dá pra esperar congelar.</p>
+        <div class="bprice"><span class="old">R$ 15,00</span><span class="free">✓ Grátis hoje</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" class="wrap reveal">
+  <h2 class="sec-title px-head">Comece agora mesmo e descubra a felicidade de ter seu <span class="hl">picolé proteico gourmet pronto no freezer</span>, gastando muito menos que na sorveteria.</h2>
+
+  <div class="plans">
+    <!-- PREMIUM (modelo do bloco do iogurte) -->
+    <div class="plan premium px">
+      <span class="px-brilho b1">✦</span><span class="px-brilho b4">✦</span>
+      <div class="px-topo"><strong>PLANO PREMIUM</strong><span>Mais Vendido | Disponível Somente Hoje!</span></div>
+      <div class="px-corpo">
+        <p class="px-alerta">⚠️ Última chance de ter seus picolés gourmet prontos no freezer a semana toda, por menos que o preço de 1 picolé de sorveteria.</p>
+        <img class="px-mockup" src="img/mockup-oferta.webp" alt="200 Picolés Gourmet Proteicos e os 7 bônus" width="1536" height="1024" loading="lazy">
+        <ul class="px-lista">
+          <li><span class="px-ic">✅</span><span>200 picolés proteicos gourmet</span></li>
+          <li><span class="px-ic">✅</span><span>Medidas certas pra ficar cremoso e não virar gelo</span></li>
+          <li><span class="px-ic">✅</span><span>Proteína e calorias em cada receita</span></li>
+          <li><span class="px-ic">✅</span><span>Opções sem lactose e low carb</span></li>
+          <li><span class="px-ic">✅</span><span>Substituições pra adaptar com o que você tem</span></li>
+          <li><span class="px-ic">✅</span><span>Atualizações gratuitas de receitas</span></li>
+          <li><span class="px-ic">✅</span><span>Entrega imediata no seu WhatsApp</span></li>
+          <li><span class="px-ic">✅</span><span>Garantia de 30 dias</span></li>
+          <li><span class="px-ic">✅</span><span>Acesso vitalício</span></li>
+          <li><span class="px-ic">🎁</span><span><b>BÔNUS 1:</b> Picolé Proteico Sem Forminha</span></li>
+          <li><span class="px-ic">🎁</span><span><b>BÔNUS 2:</b> Freezer Abastecido numa Tarde</span></li>
+          <li><span class="px-ic">🎁</span><span><b>BÔNUS 3:</b> Modo Sem Lactose e Sem Whey</span></li>
+          <li><span class="px-ic">🎁</span><span><b>BÔNUS 4:</b> Finalizações Gourmet Fit</span></li>
+          <li><span class="px-ic">🎁</span><span><b>BÔNUS 5:</b> Protocolo Anti-Vontade Noturna</span></li>
+          <li><span class="px-ic">🎁</span><span><b>BÔNUS 6:</b> 45 Mousses e Sobremesas Proteicas</span></li>
+          <li><span class="px-ic">🎁</span><span><b>BÔNUS 7:</b> 45 Shakes e Batidas Proteicas</span></li>
+        </ul>
+        <div class="px-preco"><span class="px-valor"><small>R$</small> 19,90</span><span class="px-off">86% OFF</span></div>
+        <p class="px-de"><s>De R$ 147,00</s> · Pagamento único</p>
+        <!-- link do checkout do Premium (R$ 19,90) -->
+        <a href="https://pay.wiapy.com/zquTKRZw6BEb" class="cta px-cta">Sim, quero levar tudo antes que acabe!</a>
+        <p class="px-micro"><span>🔒 Compra Segura</span><span>⚡ Acesso Imediato</span><span>🛡️ 30 Dias de Garantia</span></p>
+      </div>
+    </div>
+
+    <!-- BÁSICO (sem cor, como no iogurte) -->
+    <div class="plan basic bx">
+      <div class="bx-topo"><strong>PLANO BÁSICO</strong><span>Disponível somente hoje</span></div>
+      <div class="bx-corpo">
+        <h3 class="bx-titulo">Oferta Básica:</h3>
+        <p class="bx-desc">Só os 90 picolés proteicos, sem os 110 extras e sem os 7 bônus.</p>
+        <ul class="bx-lista">
+          <li><span class="bx-check">✓</span> Livro digital com 90 picolés proteicos</li>
+          <li><span class="bx-check">✓</span> Proteína e calorias em cada receita</li>
+          <li><span class="bx-check">✓</span> Entrega no WhatsApp</li>
+        </ul>
+        <p class="bx-preco">R$ 10</p>
+        <p class="bx-pag">Pagamento único</p>
+        <!-- TROCAR: link do checkout do plano básico (R$ 10,00) -->
+        <a href="https://pay.wiapy.com/c6dQR8B1KZm" class="bx-cta" id="btnBasico">Quero só o básico</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wpp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.6 8.6 0 1 1 8 19.6z"/><path d="M9.2 8.3c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5-.1l.6-.6c.2-.2.5-.2.7-.1l1.6.8c.3.1.4.3.4.5v.5c0 .3-.2.6-.5.8-.6.4-1.4.6-2.2.4-2.4-.6-4.6-2.8-5.3-5.2-.2-.8 0-1.6.3-2.2z" fill="currentColor" stroke="none"/></svg>
+    Acesso imediato por WhatsApp
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="wrap reveal">
+  <div class="guarantee">
+    <div class="seal">🛡️</div>
+    <p class="eyebrow">Garantia de Satisfação Total</p>
+    <h2>SEU RISCO É ZERO.<br>30 DIAS DE GARANTIA INCONDICIONAL</h2>
+    <p>Temos tanta certeza de que você vai amar esses picolés que te damos 30 dias completos para testar todas as receitas. Se por qualquer motivo achar que não é para você, basta nos enviar uma mensagem para receber 100% de reembolso.</p>
+    <p class="nostress">Sem perguntas · Sem enrolação · Sem burocracia</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="wrap reveal">
+  <h2 class="sec-title">Perguntas Frequentes</h2>
+  <div class="sec-sub"></div>
+  <div class="faq">
+    <div class="faq-item"><button class="faq-q">Preciso de sorveteira ou máquina especial?</button><div class="faq-a"><p>Não. Você só precisa de forminhas de picolé (ou copinhos com palito), um liquidificador ou mixer simples e o seu congelador.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Preciso usar whey para fazer os picolés?</button><div class="faq-a"><p>Não é obrigatório. As receitas usam ingredientes acessíveis, e as substituições mostram como adaptar a fonte de proteína com o que você tiver.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Como eu recebo o material?</button><div class="faq-a"><p>O acesso é imediato. Assim que o pagamento é aprovado, você recebe tudo no seu WhatsApp, em PDF visual para consultar direto pelo celular.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Serve para quem tem intolerância à lactose?</button><div class="faq-a"><p>Sim. Existe uma categoria inteira de picolés sem lactose, com opções vegetais.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Quanto tempo leva para preparar?</button><div class="faq-a"><p>A maioria das receitas fica pronta em poucos minutos de preparo. Depois é só esperar o tempo de congelador indicado.</p></div></div>
+    <div class="faq-item"><button class="faq-q">É pagamento único ou assinatura?</button><div class="faq-a"><p>Pagamento único. Você paga uma vez e o material é seu para sempre, sem mensalidade.</p></div></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="wrap final reveal">
+  <span class="eyebrow">Ainda não garantiu sua oferta?</span>
+  <h2 class="sec-title">200 Picolés Proteicos Gourmet</h2>
+  <p class="sec-sub">Gostosos, econômicos e prontos no seu freezer quando a vontade bater.</p>
+  <a href="#planos" class="cta">Quero começar agora</a>
+</section>
+
+<footer class="wrap">
+  <div class="fbrand">200 PICOLÉS PROTEICOS</div>
+  <p>As informações disponibilizadas neste site não substituem o acompanhamento médico ou nutricional personalizado. Os resultados individuais podem variar.</p>
+  <p>© 2026 200 Picolés Proteicos · Todos os direitos reservados.</p>
+</footer>
+
+<div class="lightbox" id="lightbox"><button class="close" id="lbClose" aria-label="Fechar">×</button><img id="lbImg" src="" alt=""></div>
+
+<!-- POP-UP DE UPGRADE (abre ao clicar no Plano Básico) -->
+<!-- TROCAR: data-completo = link do checkout do Completo COM DESCONTO (R$ 15,90) · data-basico = link do checkout Básico (R$ 10,00) -->
+<div class="upsell" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upTitle"
+     data-completo="https://pay.wiapy.com/x1Y0XLPxsPl"
+     data-basico="https://pay.wiapy.com/c6dQR8B1KZm">
+  <div class="up-box">
+    <button class="up-x" id="upClose" aria-label="Fechar">×</button>
+    <span class="up-seal">Oferta exclusiva liberada</span>
+    <h3 class="up-title" id="upTitle">LEVE COMPLETO</h3>
+    <p class="up-por">por apenas</p>
+    <div class="up-prices"><span class="up-old">R$ 19,90</span><span class="up-new">R$ 15,90</span></div>
+    <div class="up-have">
+      <p class="up-label">Você está levando o básico:</p>
+      <p><span class="ok">✓</span>90 Picolés Proteicos</p>
+    </div>
+    <div class="up-add">
+      <p class="up-label">Leve também</p>
+      <ul>
+        <li><b>+</b>110 picolés extras (200 no total)</li>
+        <li><b>+</b>Picolé Sem Forminha e Freezer Abastecido numa Tarde</li>
+        <li><b>+</b>Modo Sem Lactose e Sem Whey + Finalizações Gourmet</li>
+        <li><b>+</b>Protocolo Anti-Vontade Noturna</li>
+        <li><b>+</b>45 Mousses de Travessa e 45 Shakes Proteicos</li>
+      </ul>
+    </div>
+    <button class="cta" id="upSim">Sim, quero completo (R$15,90)</button>
+    <button class="up-no" id="upNao">Não, quero básico (R$10,00)</button>
+  </div>
+</div>
+
+<script>
+// Data de hoje na barra de urgência
+(function(){
+  var el=document.getElementById('hojeData'); if(!el)return;
+  var d=new Date();
+  el.textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+})();
+
+// Carrossel + lightbox
+(function(){
+  var carousel=document.getElementById('carousel'), dotsWrap=document.getElementById('dots');
+  if(!carousel)return;
+  var slides=Array.prototype.slice.call(carousel.querySelectorAll('.slide'));
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbClose=document.getElementById('lbClose');
+  var prev=document.getElementById('navPrev'), next=document.getElementById('navNext');
+  var current=0, dots=[];
+  slides.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.setAttribute('aria-label','Ir para picolé '+(i+1));
+    if(i===0)b.classList.add('active');
+    b.addEventListener('click',function(){goTo(i);});
+    dotsWrap.appendChild(b); dots.push(b);
+    s.addEventListener('click',function(){
+      var img=s.querySelector('img');
+      lbImg.src=img.src; lbImg.alt=img.alt; lb.classList.add('open');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function updateArrows(){ prev.disabled=current<=0; next.disabled=current>=slides.length-1; }
+  function setActive(i){ current=i; dots.forEach(function(d,k){d.classList.toggle('active',k===i);}); updateArrows(); }
+  function goTo(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    var s=slides[i];
+    carousel.scrollTo({left:s.offsetLeft-(carousel.clientWidth-s.clientWidth)/2,behavior:'smooth'});
+    setActive(i);
+  }
+  prev.addEventListener('click',function(){goTo(current-1);});
+  next.addEventListener('click',function(){goTo(current+1);});
+  var tick;
+  carousel.addEventListener('scroll',function(){
+    clearTimeout(tick);
+    tick=setTimeout(function(){
+      var c=carousel.getBoundingClientRect(), mid=c.left+c.width/2, best=0, bestD=1e9;
+      slides.forEach(function(s,i){var r=s.getBoundingClientRect();var d=Math.abs(r.left+r.width/2-mid);if(d<bestD){bestD=d;best=i;}});
+      setActive(best);
+    },60);
+  },{passive:true});
+  updateArrows();
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  lbClose.addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){ if(e.target===lb)closeLb(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape')closeLb(); });
+})();
+
+// Prévia do material: esconde as imagens que ainda não existem e abre no lightbox ao tocar
+(function(){
+  var sec=document.getElementById('previaSec'), box=document.getElementById('previa');
+  if(!sec||!box)return;
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg');
+  function tirar(f){ f.remove(); if(!box.querySelector('.slide'))sec.style.display='none'; }
+  Array.prototype.slice.call(box.querySelectorAll('.slide')).forEach(function(f){
+    var img=f.querySelector('img');
+    if(img.complete&&!img.naturalWidth){ tirar(f); return; }
+    img.addEventListener('error',function(){ tirar(f); });
+    img.loading='eager';
+    f.addEventListener('click',function(){ lbImg.src=img.src; lbImg.alt=img.alt; lb.classList.add('open'); document.body.style.overflow='hidden'; });
+  });
+})();
+
+// Pop-up de upgrade ao clicar no Básico
+(function(){
+  var btn=document.getElementById('btnBasico'), pop=document.getElementById('upsell');
+  if(!btn||!pop)return;
+  var x=document.getElementById('upClose');
+  function irPara(url){
+    var q=window.location.search;
+    if(q) url+= (url.indexOf('?')>-1 ? '&'+q.slice(1) : q);
+    window.location.href=url;
+  }
+  function abrir(ev){ ev.preventDefault(); pop.classList.add('open'); document.body.style.overflow='hidden'; x.focus(); }
+  function fechar(){ if(!pop.classList.contains('open'))return; pop.classList.remove('open'); document.body.style.overflow=''; btn.focus(); }
+  btn.addEventListener('click',abrir);
+  x.addEventListener('click',fechar);
+  pop.addEventListener('click',function(e){ if(e.target===pop)fechar(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape')fechar(); });
+  document.getElementById('upSim').addEventListener('click',function(){ irPara(pop.getAttribute('data-completo')); });
+  document.getElementById('upNao').addEventListener('click',function(){ irPara(pop.getAttribute('data-basico')); });
+})();
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(function(b){
+  b.addEventListener('click',function(){
+    var item=b.parentElement, a=item.querySelector('.faq-a');
+    var open=item.classList.toggle('open');
+    a.style.maxHeight=open?a.scrollHeight+'px':'0';
+  });
+});
+
+// CTAs rolam até os planos e destacam o Completo
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href="#planos"]').forEach(function(a){
+  a.addEventListener('click',function(ev){
+    var target=document.getElementById('planos'); if(!target)return;
+    ev.preventDefault();
+    target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    var premium=document.querySelector('.plan.premium');
+    if(premium&&!reduce&&premium.animate){
+      setTimeout(function(){
+        premium.animate([
+          {boxShadow:'0 20px 50px rgba(232,48,90,.20)'},
+          {boxShadow:'0 0 0 5px rgba(255,79,109,.55), 0 20px 50px rgba(232,48,90,.45)'},
+          {boxShadow:'0 20px 50px rgba(232,48,90,.20)'}
+        ],{duration:900,iterations:2});
+      },600);
+    }
+  });
+});
+
+// Botão da 1ª dobra: rola suave até "Veja o que você recebe" e dá um brilho nas categorias e no picolé da vez
+document.querySelectorAll('a[href="#recebe"]').forEach(function(a){
+  a.addEventListener('click',function(ev){
+    var alvo=document.getElementById('recebe'); if(!alvo)return;
+    ev.preventDefault();
+    alvo.classList.add('in');
+    alvo.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    if(!reduce){
+      alvo.classList.remove('recebe-destaque');
+      setTimeout(function(){ alvo.classList.add('recebe-destaque'); },650);
+      setTimeout(function(){ alvo.classList.remove('recebe-destaque'); },2800);
+    }
+  });
+});
+
+// Efeito ao arrastar (nos dois carrosséis): destaca o card do centro em tempo real
+// e, na 1ª vez que o carrossel aparece, dá uma "cutucada" pro lado mostrando que dá pra arrastar
+document.querySelectorAll('.carousel').forEach(function(c){
+  var raf=0;
+  function marcar(){
+    raf=0;
+    var r=c.getBoundingClientRect(), mid=r.left+r.width/2, best=null, bestD=1e9;
+    c.querySelectorAll('.slide').forEach(function(s){
+      var q=s.getBoundingClientRect(), d=Math.abs(q.left+q.width/2-mid);
+      if(d<bestD){bestD=d;best=s;}
+    });
+    c.querySelectorAll('.slide.ativo').forEach(function(s){ if(s!==best)s.classList.remove('ativo'); });
+    if(best)best.classList.add('ativo');
+  }
+  c.addEventListener('scroll',function(){ if(!raf)raf=requestAnimationFrame(marcar); },{passive:true});
+  window.addEventListener('resize',marcar);
+  marcar();
+  if('IntersectionObserver' in window && !(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var ob=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ ob.disconnect(); setTimeout(function(){ c.classList.add('cutuca'); },500); } });
+    },{threshold:.6});
+    ob.observe(c);
+    c.addEventListener('animationend',function(){ c.classList.remove('cutuca'); });
+    ['touchstart','pointerdown','wheel'].forEach(function(ev){ c.addEventListener(ev,function(){ c.classList.remove('cutuca'); ob.disconnect(); },{passive:true}); });
+  }
+});
+
+// Revelar ao rolar
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
